@@ -9,36 +9,32 @@
   <a href="https://passionate11.github.io/">Pengcheng Huang</a>, <a href="http://faculty.neu.edu.cn/liuzhenghao/zh_CN/index.htm">Zhenghao Liu</a>, Yukun Yan, Haiyan Zhao, Xiaoyuan Yi, Hao Chen, Zhiyuan Liu, Maosong Sun, <a href="http://team.neu.edu.cn/NEUNLPLab/zh_CN/article/411756/content/2225.htm">Tong Xiao</a>, Ge Yu, Chenyan Xiong
 </p>
 
-<!-- <p align="center">
-[![GitHub](https://img.shields.io/badge/GitHub-PIP--KAG-black?logo=github)](https://github.com/OpenBMB/PIP-KAG)
-[![arXiv](https://img.shields.io/badge/Paper-PIP--KAG-B31B1B?logo=arxiv&logoColor=white)](https://arxiv.org/pdf/2502.15543)
-[![PIP-KAG](https://img.shields.io/badge/HuggingFace-PIP--KAG-yellow?logo=huggingface)](https://huggingface.co/papers/2502.15543)
-[![HuggingFace](https://img.shields.io/badge/Model-PIP--KAG--7B-yellowgreen)](https://huggingface.co/chengpingan/ParamMute-7B)
-[![HuggingFace](https://img.shields.io/badge/Dataset-CoFaithfulQA-important)](https://huggingface.co/datasets/chengpingan/CoFaithfulQA)
-</p> -->
 <p align="center">
-  <a href="https://github.com/OpenBMB/ParamMute" alt="GitHub">
-    <img src="https://img.shields.io/badge/GitHub-ParamMute-black?logo=github"/>
-  </a>
-  <a href="https://arxiv.org/pdf/2502.15543" alt="Paper">
-    <img src="https://img.shields.io/badge/Paper-ParamMute-B31B1B?logo=arxiv&logoColor=white"/>
-  </a>
-  <a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/90d1e515d74686ad148b469a3cecbbaa-Abstract-Conference.html" alt="NeurIPS 2025">
+  <a href="https://doi.org/10.52202/085713-3356" alt="NeurIPS 2025">
     <img src="https://img.shields.io/badge/NeurIPS-2025-8c1b13"/>
+  </a>
+  <a href="https://arxiv.org/abs/2502.15543" alt="arXiv:2502.15543">
+    <img src="https://img.shields.io/badge/arXiv-2502.15543-B31B1B?logo=arxiv&logoColor=white"/>
+  </a>
+  <a href="https://huggingface.co/datasets/chengpingan/CoFaithfulQA" alt="CoFaithfulQA Dataset">
+    <img src="https://img.shields.io/badge/Dataset-CoFaithfulQA-ff9d00?logo=huggingface&logoColor=white"/>
   </a>
   <a href="https://passionate11.github.io/ParamMute-project-page/" alt="Project Page">
     <img src="https://img.shields.io/badge/Project-Page-4f46e5?logo=githubpages&logoColor=white"/>
   </a>
+  <a href="https://huggingface.co/spaces/chengpingan/rag-knowledge-conflicts" alt="Interactive Space">
+    <img src="https://img.shields.io/badge/Interactive-Space-0d9488?logo=huggingface&logoColor=white"/>
+  </a>
   <a href="https://huggingface.co/papers/2502.15543" alt="HF Paper">
     <img src="https://img.shields.io/badge/HF%20Paper-ParamMute-yellow?logo=huggingface"/>
   </a>
-  <a href="https://huggingface.co/collections/chengpingan/parammute-68b9860451cba86b6cb41060" alt="Collectionss">
-    <img src="https://img.shields.io/badge/Collectionss-ParamMute-yellowgreen?logo=huggingface"/>
+  <a href="https://huggingface.co/collections/chengpingan/parammute-68b9860451cba86b6cb41060" alt="HF Collection">
+    <img src="https://img.shields.io/badge/HF%20Collection-ParamMute-yellowgreen?logo=huggingface"/>
   </a>
-  <a href="https://huggingface.co/datasets/chengpingan/CoFaithfulQA" alt="Dataset">
-    <img src="https://img.shields.io/badge/Benchmark-CoFaithfulQA-important"/>
+  <a href="LICENSE" alt="License: MIT">
+    <img src="https://img.shields.io/badge/License-MIT-green.svg"/>
   </a>
-   <a href="https://www.xiaohongshu.com/discovery/item/67bd62310000000007035063?source=webshare&xhsshare=pc_web&xsec_token=AB_YALZBY2vCXkokJeEkLoZOR49BzvLu7LAfWNIKMqZZo=&xsec_source=pc_share" alt="Xiaohongshu">
+  <a href="https://www.xiaohongshu.com/discovery/item/67bd62310000000007035063?source=webshare&xhsshare=pc_web&xsec_token=AB_YALZBY2vCXkokJeEkLoZOR49BzvLu7LAfWNIKMqZZo=&xsec_source=pc_share" alt="Xiaohongshu">
     <img src="https://img.shields.io/badge/Xiaohongshu-ParamMute-red?logo=xiaohongshu"/>
   </a>
 </p>
@@ -60,6 +56,17 @@
 • 📨 [Contact](#-6-contact)
 </p>
 </div>
+
+<details>
+<summary>🇨🇳 中文速览（RAG 自然知识冲突评测 CoFaithfulQA 与中深层 FFN 抑制 ParamMute）</summary>
+
+- **论文与正式出处**：**NeurIPS 2025**（*ParamMute: Suppressing Knowledge-Critical FFNs for Faithful Retrieval-Augmented Generation*，[DOI `10.52202/085713-3356`](https://doi.org/10.52202/085713-3356)，[arXiv:2502.15543](https://arxiv.org/abs/2502.15543)；早期 arXiv v1 曾用名 **PIP-KAG**）。
+- **自然冲突 vs. 人工篡改冲突**：区别于 ClashEval / ConFiQA 等通过人工替换实体构造的反事实冲突，**CoFaithfulQA** 聚焦**真实未篡改的正确检索证据**与模型**稳定但错误的闭卷参数记忆**之间的自然知识冲突（6 个子集公开评测集共 `8,529` 条，HF revision `0eb28630fe`）。
+- **机理定位与方法**：模型在 RAG 中忽略检索证据、固守参数记忆时，部分中深层 FFN 呈现异常过激活（以 LLaMA-3-8B-Instruct 为例集中于第 **19–26 层**，约 **60%–85%** 相对深度）。**ParamMute** 选择性抑制这些与不忠实相关的 FFN 激活，并结合知识增强适配训练引导模型遵循上下文证据。
+- **CoFaithfulQA 主表结果（LLaMA-3-8B，论文表 2 & 表 11）**：ParamMute 取得平均 `ConR = 69.54%`、`MemR = 6.18%`，6 子集等权宏平均 `MR = 8.34%`（各子集先计算 `MR` 再等权平均，与直接按均值求比不同）。
+- **直达入口**：[项目主页](https://passionate11.github.io/ParamMute-project-page/) · [RAG 知识冲突导读](https://passionate11.github.io/rag-knowledge-conflicts/) · [CoFaithfulQA 数据集](https://huggingface.co/datasets/chengpingan/CoFaithfulQA) · [交互式 HF Space](https://huggingface.co/spaces/chengpingan/rag-knowledge-conflicts)
+
+</details>
 
 # 🎉 News
 
