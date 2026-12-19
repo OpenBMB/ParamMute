@@ -22,6 +22,8 @@ class SFTDataset(Dataset):
             self.system_format=''
             self.user_format='<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\n{content}<|im_end|>\n<|im_start|>assistant\n'
             self.assistant_format='{content}<|im_end|>\n'
+        else:
+            raise ValueError(f"Unsupported model_type for {self.__class__.__name__}: {model_type!r} (expected 'llama' or 'qwen')")
 
     def __len__(self):
         return len(self.dataset)
@@ -128,6 +130,8 @@ class InputContravasiveDataset(Dataset):
             self.system_format=''
             self.user_format='<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\n{content}<|im_end|>\n<|im_start|>assistant\n'
             self.assistant_format='{content}<|im_end|>\n'
+        else:
+            raise ValueError(f"Unsupported model_type for {self.__class__.__name__}: {model_type!r} (expected 'llama' or 'qwen')")
 
     def __len__(self):
         return len(self.dataset)
@@ -279,16 +283,18 @@ class BothContravasiveDataset(Dataset):
         self.tokenizer = tokenizer
         self.model_max_length = model_max_length
 
-        if 'llama3' in model_type:
+        if 'llama' in model_type.lower():
             print(f'llama3 dataset')
             self.system_format='<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\n{content}<|eot_id|>'
             self.user_format='<|start_header_id|>user<|end_header_id|>\n\n{content}<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n'
             self.assistant_format='{content}<|eot_id|>\n'
-        elif 'qwen2' in model_type:
+        elif 'qwen' in model_type.lower():
             print(f'qwen2 dataset')
             self.system_format=''
             self.user_format='<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\n{content}<|im_end|>\n<|im_start|>assistant\n'
             self.assistant_format='{content}<|im_end|>\n'
+        else:
+            raise ValueError(f"Unsupported model_type for BothContravasiveDataset: {model_type!r} (expected 'llama' or 'qwen')")
 
     def __len__(self):
         return len(self.dataset)

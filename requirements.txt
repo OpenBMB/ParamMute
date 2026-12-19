@@ -1,0 +1,22 @@
+# Core runtime & full-pipeline dependencies for ParamMute (NeurIPS 2025).
+#
+# Notes:
+# - For zero-GPU CoFaithfulQA scoring only, no external dependencies are required:
+#     pip install --no-deps -e .
+# - For zero-vendor inference hooks on stock HuggingFace Transformers:
+#     pip install -e ".[hooks]"
+# - Paper experiments used Python 3.10.16, torch==2.5.1, accelerate==1.3.0,
+#   deepspeed==0.16.3, peft==0.14.0, and optional vllm==0.6.6.post1.
+
+torch>=2.1.0
+transformers>=4.43.0
+tqdm>=4.66.0
+jsonlines>=4.0.0
+rouge>=1.0.1
+datasets>=2.18.0
+huggingface-hub>=0.23.0
+matplotlib>=3.7.0
+tensorboardX>=2.6.0
+accelerate>=1.3.0
+deepspeed>=0.16.3
+peft>=0.14.0

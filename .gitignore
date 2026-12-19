@@ -1,1 +1,47 @@
+# OS & editor files
 .DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Testing & tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Logs, checkpoints & experiment outputs
+*.log
+outputs/
+results/
+result/
+runs/
+checkpoints/
+log_*/
+wandb/
+swanlab/
+
+# Local environment secrets
+.env
+.env.*

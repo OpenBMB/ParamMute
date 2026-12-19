@@ -1,6 +1,16 @@
-from transformers import Trainer
 import torch
-from transformers import TrainerCallback
+from transformers import Trainer, TrainerCallback
+
+try:
+    from transformers.trainer import _is_peft_model
+except ImportError:
+    def _is_peft_model(model):
+        return hasattr(model, "peft_config") or model.__class__.__name__.startswith("Peft")
+
+try:
+    from transformers.models.auto.modeling_auto import MODEL_FOR_CAUSAL_LM_MAPPING_NAMES
+except ImportError:
+    MODEL_FOR_CAUSAL_LM_MAPPING_NAMES = {}
 
 
 class SNIPCallback(TrainerCallback):

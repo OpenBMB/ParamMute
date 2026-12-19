@@ -1,0 +1,102 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "parammute"
+version = "1.0.1"
+description = "ParamMute (NeurIPS 2025): Suppressing Knowledge-Critical FFNs for Faithful Retrieval-Augmented Generation"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+  {name = "Pengcheng Huang", email = "pengcheng.neu@outlook.com"},
+  {name = "Zhenghao Liu"},
+  {name = "Yukun Yan"},
+  {name = "Haiyan Zhao"},
+  {name = "Xiaoyuan Yi"},
+  {name = "Hao Chen"},
+  {name = "Zhiyuan Liu"},
+  {name = "Maosong Sun"},
+  {name = "Tong Xiao"},
+  {name = "Ge Yu"},
+  {name = "Chenyan Xiong"},
+]
+keywords = [
+  "rag",
+  "retrieval-augmented-generation",
+  "knowledge-conflicts",
+  "faithfulness",
+  "ffn-suppression",
+  "cofaithfulqa",
+  "llm",
+]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# Zero-GPU pure-stdlib core: `parammute-eval` runs anywhere without torch/transformers.
+dependencies = []
+
+[project.optional-dependencies]
+hooks = [
+  "torch>=2.1.0",
+  "transformers>=4.43.0",
+]
+hf = [
+  "datasets>=2.18.0",
+  "huggingface-hub>=0.23.0",
+]
+eval = [
+  "torch>=2.1.0",
+  "transformers>=4.43.0",
+  "tqdm>=4.66.0",
+  "jsonlines>=4.0.0",
+  "rouge>=1.0.1",
+  "datasets>=2.18.0",
+  "huggingface-hub>=0.23.0",
+]
+train = [
+  "torch>=2.1.0",
+  "transformers>=4.43.0",
+  "accelerate>=1.3.0",
+  "deepspeed>=0.16.0",
+  "peft>=0.14.0",
+  "datasets>=2.18.0",
+  "tensorboardX>=2.6.0",
+  "trl>=0.12.0",
+]
+viz = [
+  "torch>=2.1.0",
+  "transformers>=4.43.0",
+  "matplotlib>=3.7.0",
+  "jsonlines>=4.0.0",
+  "tqdm>=4.66.0",
+]
+dev = [
+  "pytest>=7.4.0",
+  "nbformat>=5.9.0",
+]
+
+[project.scripts]
+parammute-eval = "parammute.eval_cofaithfulqa:main"
+
+[project.urls]
+Homepage = "https://passionate11.github.io/ParamMute-project-page/"
+Repository = "https://github.com/OpenBMB/ParamMute"
+Paper = "https://arxiv.org/abs/2502.15543"
+Proceedings = "https://doi.org/10.52202/085713-3356"
+Dataset = "https://huggingface.co/datasets/chengpingan/CoFaithfulQA"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["parammute*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
