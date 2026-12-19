@@ -19,6 +19,15 @@
   <a href="https://huggingface.co/datasets/chengpingan/CoFaithfulQA" alt="CoFaithfulQA Dataset">
     <img src="https://img.shields.io/badge/Dataset-CoFaithfulQA-ff9d00?logo=huggingface&logoColor=white"/>
   </a>
+  <a href="https://doi.org/10.5281/zenodo.25407395" alt="Zenodo DOI">
+    <img src="https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25407395-1682d4?logo=zenodo&logoColor=white"/>
+  </a>
+  <a href="https://modelscope.cn/datasets/pingan1112321/CoFaithfulQA" alt="ModelScope Mirror">
+    <img src="https://img.shields.io/badge/ModelScope-CoFaithfulQA-624aff"/>
+  </a>
+  <a href="https://www.kaggle.com/datasets/burkina/cofaithfulqa-natural-rag-conflicts" alt="Kaggle Dataset">
+    <img src="https://img.shields.io/badge/Kaggle-CoFaithfulQA-20BEFF?logo=kaggle&logoColor=white"/>
+  </a>
   <a href="https://passionate11.github.io/ParamMute-project-page/" alt="Project Page">
     <img src="https://img.shields.io/badge/Project-Page-4f46e5?logo=githubpages&logoColor=white"/>
   </a>
@@ -64,7 +73,7 @@
 - **自然冲突 vs. 人工篡改冲突**：区别于 ClashEval / ConFiQA 等通过人工替换实体构造的反事实冲突，**CoFaithfulQA** 聚焦**真实未篡改的正确检索证据**与模型**稳定但错误的闭卷参数记忆**之间的自然知识冲突（6 个子集公开评测集共 `8,529` 条，HF revision `0eb28630fe`）。
 - **机理定位与方法**：模型在 RAG 中忽略检索证据、固守参数记忆时，部分中深层 FFN 呈现异常过激活（以 LLaMA-3-8B-Instruct 为例集中于第 **19–26 层**，约 **60%–85%** 相对深度）。**ParamMute** 选择性抑制这些与不忠实相关的 FFN 激活，并结合知识增强适配训练引导模型遵循上下文证据。
 - **CoFaithfulQA 主表结果（LLaMA-3-8B，论文表 2 & 表 11）**：ParamMute 取得平均 `ConR = 69.54%`、`MemR = 6.18%`，6 子集等权宏平均 `MR = 8.34%`（各子集先计算 `MR` 再等权平均，与直接按均值求比不同）。
-- **直达入口**：[项目主页](https://passionate11.github.io/ParamMute-project-page/) · [RAG 知识冲突导读](https://passionate11.github.io/rag-knowledge-conflicts/) · [CoFaithfulQA 数据集](https://huggingface.co/datasets/chengpingan/CoFaithfulQA) · [交互式 HF Space](https://huggingface.co/spaces/chengpingan/rag-knowledge-conflicts)
+- **直达入口**：[项目主页](https://passionate11.github.io/ParamMute-project-page/) · [RAG 知识冲突导读](https://passionate11.github.io/rag-knowledge-conflicts/) · [CoFaithfulQA 数据集](https://huggingface.co/datasets/chengpingan/CoFaithfulQA) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25407395) · [ModelScope 镜像](https://modelscope.cn/datasets/pingan1112321/CoFaithfulQA) · [Kaggle 数据集](https://www.kaggle.com/datasets/burkina/cofaithfulqa-natural-rag-conflicts) · [交互式 HF Space](https://huggingface.co/spaces/chengpingan/rag-knowledge-conflicts)
 
 </details>
 
@@ -190,7 +199,7 @@ Our model and data can be found in Hugging Face collections: [`ParamMute`](https
 |------------------|-----------------------------------------------------|-----------------------------------------------------------|
 | ParamMute-8B-SFT    | Based on LLaMA3-8B-Instruct, trained via supervised fine-tuning (SFT) with activation suppression applied to layers 19–26.  | [🤗ParamMute-8B-SFT](https://huggingface.co/chengpingan/ParamMute-8B-SFT) |
 | ParamMute-8B-KTO    | Based on LLaMA3-8B-Instruct, trained via KTO with activation suppression applied to layers 19–26.  | [🤗ParamMute-8B-KTO](https://huggingface.co/chengpingan/ParamMute-8B-KTO) |
-| CoFaithfulQA    |  A benchmark specifically designed to evaluate faithfulness in scenarios where the internal knowledge of LLaMA3-8B-Instruct conflicts with accurate external evidence.	  | [🤗CoFaithfulQA](https://huggingface.co/datasets/chengpingan/CoFaithfulQA) |
+| CoFaithfulQA    |  A benchmark specifically designed to evaluate faithfulness in scenarios where the internal knowledge of LLaMA3-8B-Instruct conflicts with accurate external evidence.	  | [🤗CoFaithfulQA](https://huggingface.co/datasets/chengpingan/CoFaithfulQA) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25407395) · [ModelScope](https://modelscope.cn/datasets/pingan1112321/CoFaithfulQA) · [Kaggle](https://www.kaggle.com/datasets/burkina/cofaithfulqa-natural-rag-conflicts) |
 
 ```
 # Please install src/transformers first!
