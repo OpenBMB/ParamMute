@@ -55,8 +55,8 @@
 <div align="center">
 <p align="center" dir="auto">
 
+• ⚡ [30s Quickstart](#quickstart)
 • 🎉 [News](#-news)
-• 🚀 [Quickstart](#-quickstart-3-step-zero-fork-reproducibility)
 • 🎯 [Introduction](#-1-introduction)
 • ⚡ [ParamMute Pipeline](#-2-parammute-pipeline)
 
@@ -82,66 +82,65 @@
 
 </details>
 
-# 🎉 News
+<a id="quickstart"></a>
+<a id="-quickstart-3-step-zero-fork-reproducibility"></a>
+## ⚡ 30-Second Quickstart (No GPU &amp; No Vendored Transformers Needed)
 
-* 20250919: Our paper has been **accepted to NeurIPS 2025** ! Congratulations! 🎉
-* 20250615: Our work received the **Highlight Poster Award🏆** at YSSNLP 2025 ! Congratulations! 🎉
-* 20250529: We updated our paper on [Paper](https://arxiv.org/abs/2502.15543).
-* 20250226: Released our [train data](https://huggingface.co/datasets/chengpingan/pip-kag-train) and [test data](https://huggingface.co/datasets/chengpingan/CoFaithfulQA) on Hugging Face.
-* 20250219: Released our [Paper](https://arxiv.org/abs/2502.15543) on arXiv. Released our [Model](https://huggingface.co/chengpingan/ParamMute-7B) on Hugging Face. Released our [Code](https://github.com/OpenBMB/ParamMute) on GitHub.
+Evaluate **CoFaithfulQA** with **zero GPU / zero third-party dependencies** and apply **ParamMute FFN suppression on stock Hugging Face `transformers>=4.43`** without installing the vendored `src/transformers` fork (which remains intact for backwards compatibility — see [`docs/TRANSFORMERS_DIFF.md`](docs/TRANSFORMERS_DIFF.md)).
 
----
+### Option 1 — One-Click Colab (Zero Local Setup)
 
-## 🚀 Quickstart: 3-Step Zero-Fork Reproducibility
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OpenBMB/ParamMute/blob/main/notebooks/ParamMute_CoFaithfulQA_Quickstart.ipynb)
 
-You can now **evaluate CoFaithfulQA with zero GPU dependencies** and **run ParamMute FFN suppression on stock Hugging Face `transformers>=4.43`** without installing the vendored `src/transformers` fork (which remains intact for backwards compatibility — see [`docs/TRANSFORMERS_DIFF.md`](docs/TRANSFORMERS_DIFF.md)). Or launch the CPU-runnable notebook directly in [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OpenBMB/ParamMute/blob/main/notebooks/ParamMute_CoFaithfulQA_Quickstart.ipynb).
+Launch [`notebooks/ParamMute_CoFaithfulQA_Quickstart.ipynb`](notebooks/ParamMute_CoFaithfulQA_Quickstart.ipynb) directly on Free CPU Colab to run `parammute-eval` on all 6 CoFaithfulQA subsets and verify `parammute.hooks` bit-for-bit parity.
 
-### Step 1: Zero-GPU CoFaithfulQA Evaluation (`parammute-eval`)
+### Option 2 — Zero-GPU Official CoFaithfulQA Scorer (Pure Python Stdlib)
 
 ```bash
-git clone https://github.com/OpenBMB/ParamMute.git
-cd ParamMute
+git clone https://github.com/OpenBMB/ParamMute.git && cd ParamMute
 pip install --no-deps -e .
+parammute-eval --input data/CoConflictQA/test --oracle parametric --format markdown
+```
 
-# Sanity-check the 6-subset evaluator on the bundled data (0 GPU, pure Python stdlib):
-parammute-eval --input data/CoConflictQA/test --oracle parametric
+Score your own model predictions (or against the canonical 8,529-row Hugging Face release):
 
-# Score a directory of your model's predictions (JSONL or *_res.json files with a `pred` key):
+```bash
+# Score a directory of predictions (JSONL or *_res.json files with a `pred` key):
 parammute-eval --input ./results/my_run --format both --output-json ./results/summary.json
 
-# Score external predictions against the canonical 8,529-row HF release (requires `pip install -e ".[hf]"`):
+# Score external predictions against the canonical 8,529-row HF release (`pip install -e ".[hf]"`):
 parammute-eval --from-hf --hf-revision 0eb28630fe6187a54b1394227457685acead4181 \
   --predictions ./results/my_preds_dir
 ```
 
 `parammute-eval` enforces strict `newline="\n"` JSONL parsing (preserving embedded `U+0085` NEL in `TriviaQA-web_kc.jsonl`), guards against the 4 empty-normalized `parametric_answer` rows, takes `max()` over all gold aliases, applies the exact Mem-priority rule (`Mem=1 ⇒ Con=0`), outputs `NA` on zero `Con + Mem` denominator, and reports **6-subset equal-weight Macro-MR** (Table 2 / Table 11, e.g. `8.34%`), **Micro-MR**, and **Ratio-of-Means MR** (`6.18 / (6.18 + 69.54) = 8.16%`) separately.
 
-### Step 2: Zero-Vendor Runtime FFN Suppression Hooks (`parammute.hooks`)
+### Option 3 — Drop-In Runtime FFN Suppression on Stock `transformers` (5-Line Python Hook)
 
-Works on stock `transformers>=4.43` Llama, Qwen2, Gemma2, and Mistral models (`pip install -e ".[hooks]"`), matching `LlamaMLP_w_act_inhibit` and `Qwen2MLP_w_act_inhibit` bit-for-bit (`max |diff| == 0.0`):
+Install `pip install -e ".[hooks]"` and wrap any stock `transformers>=4.43` Llama, Qwen2, Gemma2, or Mistral model — bit-for-bit identical (`max |diff| == 0.0`) to the vendored `LlamaMLP_w_act_inhibit` / `Qwen2MLP_w_act_inhibit`:
 
 ```python
-import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
-from parammute.hooks import LLAMA3_8B_LAYERS, ffn_suppression
+from transformers import AutoModelForCausalLM
+from parammute.hooks import LLAMA3_8B_LAYERS, ffn_suppression  # also: QWEN25_7B_LAYERS, get_preset_layers
 
-model_id = "chengpingan/ParamMute-8B-SFT"  # or any stock Llama-3 / Qwen2.5 model
-tokenizer = AutoTokenizer.from_pretrained(model_id)
-model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch.bfloat16, device_map="auto").eval()
-
-prompt = tokenizer.apply_chat_template(
-    [{"role": "user", "content": f"{context}\nQ: {question}\nA: "}],
-    tokenize=False,
-    add_generation_prompt=True,
-)
-ids = tokenizer(prompt, return_tensors="pt").input_ids.to(model.device)
-
-with ffn_suppression(model, LLAMA3_8B_LAYERS, suppression_strength=0.25), torch.inference_mode():
-    output = model.generate(ids, max_new_tokens=64, pad_token_id=tokenizer.eos_token_id)[0, ids.shape[-1]:]
-print(tokenizer.decode(output, skip_special_tokens=True))
+model = AutoModelForCausalLM.from_pretrained("chengpingan/ParamMute-8B-SFT", device_map="auto").eval()
+with ffn_suppression(model, LLAMA3_8B_LAYERS, suppression_strength=0.25):
+    out = model.generate(**inputs, max_new_tokens=64)  # max |diff| == 0.0 vs vendored src/transformers
 ```
 
-### Step 3: Reproducible Pipeline Scripts (Env-Var Overridable)
+*(See [Section 4 · Usage](#-4-usage) for the complete chat-template inference script, `apply_ffn_suppression` handle API, and legacy vendored API.)*
+
+### Quickstart Matrix
+
+| Goal | Hardware | Install | Command |
+| :--- | :--- | :--- | :--- |
+| **Zero-GPU CoFaithfulQA Scorer** | CPU only (stdlib) | `pip install --no-deps -e .` | `parammute-eval --input data/CoConflictQA/test --oracle parametric --format markdown` |
+| **Stock `transformers` FFN Hook** | CPU / GPU | `pip install -e ".[hooks]"` | `with ffn_suppression(model, LLAMA3_8B_LAYERS, suppression_strength=0.25): ...` |
+| **CPU Unit &amp; Parity Tests** | CPU only | `pip install -e ".[hooks,dev]"` | `pytest -q` |
+| **Full Two-Stage Pipeline** (Identify → Eval → Tune) | CUDA GPU | `pip install -e ".[eval]"` / `".[train]"` | `scripts/1_Identifying/1_visualize.sh` · `scripts/Evaluation/evaluate.sh` · `scripts/2_tuning/tune.sh` |
+
+<details>
+<summary>Env-Var Overridable Full Pipeline Commands (Identify → Eval → Tune)</summary>
 
 ```bash
 # 1. Identify UA-FFN layers (supports auto | llama3 | llama31 | llama32 | qwen25 | gemma3)
@@ -156,6 +155,18 @@ parammute-eval --input ./results/run1
 MODEL_PATH=/path/to/model TRAIN_FILE=/path/to/train.jsonl OUTPUT_DIR=./outputs/train \
   bash scripts/2_tuning/tune.sh
 ```
+
+</details>
+
+---
+
+# 🎉 News
+
+* 20250919: Our paper has been **accepted to NeurIPS 2025** ! Congratulations! 🎉
+* 20250615: Our work received the **Highlight Poster Award🏆** at YSSNLP 2025 ! Congratulations! 🎉
+* 20250529: We updated our paper on [Paper](https://arxiv.org/abs/2502.15543).
+* 20250226: Released our [train data](https://huggingface.co/datasets/chengpingan/pip-kag-train) and [test data](https://huggingface.co/datasets/chengpingan/CoFaithfulQA) on Hugging Face.
+* 20250219: Released our [Paper](https://arxiv.org/abs/2502.15543) on arXiv. Released our [Model](https://huggingface.co/chengpingan/ParamMute-7B) on Hugging Face. Released our [Code](https://github.com/OpenBMB/ParamMute) on GitHub.
 
 ---
 
